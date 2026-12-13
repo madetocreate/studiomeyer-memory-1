@@ -177,6 +177,12 @@ Memory can return a complete table as a read-only export with a SHA-256 checksum
 
 Call `nex_guide` with `{"topic":"writing"}` for dated facts, evidence and directed relationships. Use `{"topic":"transfer"}` for a selected conversation export or pasted memory list. It explains how to preview separate batches and account for partial writes.
 
+## Checking results
+
+Use `secondQuery` with `nex_search` to compare a second phrasing. Both result lists keep their own evidence. If the first hit lacks a requested version, identifier or date, `missing_exact_evidence` tells you to check the source. Use `secondPass: false` to skip additional lookups. A saved search route requires explicit agreement.
+
+Use `focus` for a task-specific briefing. Set `reviewWhen` on a decision and call `nex_decide` with `action: "check_review"` and the decision ID to see which conditions have supporting facts.
+
 ## Sessions, reads and corrections
 
 Pass a stable `conversationId` with every MCP call in one conversation. Different

@@ -1,3 +1,8 @@
+# 3.66.0 (2026-12-13)
+
+- Compare a second search phrasing, check exact values and save a search route with explicit consent.
+- Focus the briefing on the current task and revisit decisions as new evidence arrives.
+
 # 3.65.0 (2026-12-11)
 
 - `nex_guide` includes the `writing` and `transfer` topics. They cover directed graph relationships, corrections and verification of independently prepared import batches. The full hosted catalog contains 56 tools.
