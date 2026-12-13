@@ -181,6 +181,10 @@ Call `nex_guide` with `{"topic":"writing"}` for dated facts, evidence and direct
 
 Use `secondQuery` with `nex_search` to compare a second phrasing. Both result lists keep their own evidence. If the first hit lacks a requested version, identifier or date, `missing_exact_evidence` tells you to check the source. Use `secondPass: false` to skip additional lookups. A saved search route requires explicit agreement.
 
+When you ask for a recommendation, `nex_search` can return prior failures and contrary evidence separately. Set `countercheck: true` to request it explicitly or `false` to skip it. The original results keep their ranking.
+
+Link decisions, learnings and observations to current facts in the same project with `basisIds`. Use `nex_entity_history` with `action: "impact"` and the old observation ID to find records that may need review. The action leaves those records unchanged. Use `check_evidence` to inspect provenance. Hosted Memory has no access to a private document archive. Use `correction_tests` to check supported correction sequences without exporting the original text or identifiers.
+
 Use `focus` for a task-specific briefing. Set `reviewWhen` on a decision and call `nex_decide` with `action: "check_review"` and the decision ID to see which conditions have supporting facts.
 
 ## Sessions, reads and corrections
