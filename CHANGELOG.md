@@ -1,3 +1,11 @@
+# 3.68.0 (2026-12-14)
+
+- Review distinct archive sources and up to three explicit steps from a current fact to dependent records. Missing evidence remains visible.
+- Inspect overlapping runtime versions on a named instance without changing data.
+- Search for objections within the relevant project, distinguish maintenance and approval roles, and prefer explicit routes over generic links.
+- Reopen a closed relation as a new interval. Keep the active-edge uniqueness check, reject ambiguous merges, and return controlled error codes.
+- Close a session with its full ID. Request a separate diagnostics field for session and search calls without sharing request text or identifiers.
+
 # 3.67.3 (2026-12-13)
 
 - A request for briefing text with `nex_context` now preserves the text on compact connections, including calls with client metadata. Use `compact:true` for text or `includeFormatted:true` for text with structured context.
