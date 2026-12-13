@@ -1,3 +1,7 @@
+# 3.68.1 (2026-12-14)
+
+- Ignore explicit zero counts such as “null Risiko” and “0 errors” in counterevidence. Continue checking for other warnings and conditions in the same statement.
+
 # 3.68.0 (2026-12-14)
 
 - Review distinct archive sources and up to three explicit steps from a current fact to dependent records. Missing evidence remains visible.
