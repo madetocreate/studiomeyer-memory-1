@@ -1,3 +1,7 @@
+# 3.67.3 (2026-12-13)
+
+- A request for briefing text with `nex_context` now preserves the text on compact connections, including calls with client metadata. Use `compact:true` for text or `includeFormatted:true` for text with structured context.
+
 # 3.67.2 (2026-12-13)
 
 - Compare the tool fingerprint after reconnecting with the same profile. It now includes the descriptions the connection lists.
