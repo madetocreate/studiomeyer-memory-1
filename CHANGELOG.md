@@ -1,3 +1,10 @@
+# 3.67.2 (2026-12-13)
+
+- Compare the tool fingerprint after reconnecting with the same profile. It now includes the descriptions the connection lists.
+- The guide explains possible conflicts in write previews and links that can prevent a move. End a relation by setting its end time while keeping any existing evidence.
+- Review historical questions, advice and assigned responsibilities with more precise search hints. Supported German verb forms can suggest a decision review.
+- Use the conversation ID and the session ID returned by start to distinguish retries from a new session. Briefings can show overdue quarantine cases without an assigned agent.
+
 # 3.67.1 (2026-12-13)
 
 - Briefings prioritize core facts and show how many were included. A focus with several terms needs two distinct matches for a due fact.
