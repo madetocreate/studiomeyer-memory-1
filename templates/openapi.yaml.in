@@ -187,6 +187,7 @@ paths:
               properties:
                 query: { type: string }
                 secondPass: { type: boolean }
+                countercheck: { type: boolean }
                 secondQuery: { type: string, minLength: 1, maxLength: 200 }
                 limit: { type: integer, minimum: 1, maximum: 100, default: 20 }
                 types: { type: array, items: { type: string } }
@@ -213,6 +214,7 @@ paths:
                   count: { type: integer }
                   query: { type: string }
                   secondPass: { type: object }
+                  countercheck: { type: object }
                   abstainReason: { type: string }
 
   /api/decide:

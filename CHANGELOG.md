@@ -1,3 +1,10 @@
+# 3.67.0 (2026-12-13)
+
+- Inspect the origin of a fact and link new decisions, learnings and observations to their supporting facts with `basisIds`.
+- Check downstream effects and run anonymized correction tests with `nex_entity_history`. Revision history alone does not count as a dependency.
+- Look for contrary evidence with `countercheck`. Search keeps the original ranking and confidence.
+- Preview graph edits, inspect references and quarantine outcomes, and check the tool schema version after an upgrade.
+
 # 3.66.0 (2026-12-13)
 
 - Compare a second search phrasing, check exact values and save a search route with explicit consent.
