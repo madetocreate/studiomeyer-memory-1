@@ -1,3 +1,10 @@
+# 3.67.1 (2026-12-13)
+
+- Briefings prioritize core facts and show how many were included. A focus with several terms needs two distinct matches for a due fact.
+- An observation preview marks a matching keyword as a possible conflict. A move blocked by a linked review now identifies the review and the fact’s role.
+- Preview how many missing writers have evidence in the quarantine journal. No author or approval changes during the preview.
+- Reload `tools/list` after a hosted upgrade. The embedded guide explains `schemaVersion` and `secondPass.historyHint`.
+
 # 3.67.0 (2026-12-13)
 
 - Inspect the origin of a fact and link new decisions, learnings and observations to their supporting facts with `basisIds`.
