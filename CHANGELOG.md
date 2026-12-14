@@ -1,3 +1,11 @@
+# 3.69.0 (2026-12-14)
+
+- Find explicit German objections and alternatives in the selected project. Projectless checks now disclose their scope.
+- Inspect source coverage per requested fact, distinguish admission from evidence and review decisions whose sources changed.
+- Read quarantine approvals from either side of the review and receive optional keyword and date hints on fact writes.
+- Preview new connections, review suggested aliases and prioritize descriptions of tool use in inventory questions.
+- Apply validity intervals to relation reads and writes, including imports and merges. Allow larger briefings to surface more relevant core facts within their budget.
+
 # 3.68.1 (2026-12-14)
 
 - Ignore explicit zero counts such as “null Risiko” and “0 errors” in counterevidence. Continue checking for other warnings and conditions in the same statement.
