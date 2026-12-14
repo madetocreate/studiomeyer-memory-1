@@ -17,7 +17,7 @@ info:
     - Pro (9 EUR/month): 50,000 calls/day
     - Team (19 EUR/month): Unlimited calls/day
     - MCP burst: 60 requests/minute/tenant by default, configurable separately.
-  version: 3.68.1
+  version: 3.69.0
   contact:
     name: StudioMeyer
     url: https://studiomeyer.io
@@ -276,9 +276,23 @@ paths:
                 type: object
                 properties:
                   success: { type: boolean }
-                  entityId: { type: string }
+                  id: { type: string }
+                  name: { type: string }
+                  entityType: { type: string }
+                  created: { type: boolean }
                   observationsAdded: { type: integer }
-                  message: { type: string }
+                  observationResults: { type: array, items: { type: object } }
+                  formatHint: { type: string }
+                  formatWarningCount: { type: integer }
+                  formatWarnings:
+                    type: array
+                    maxItems: 20
+                    items:
+                      type: object
+                      required: [inputIndex, issue]
+                      properties:
+                        inputIndex: { type: integer, minimum: 0 }
+                        issue: { type: string, enum: [keyword, date] }
 
   /api/import:
     post:
