@@ -3,7 +3,7 @@
   "name": "io.studiomeyer/memory",
   "title": "StudioMeyer Memory",
   "description": "Bi-temporal AI memory. 56 hosted tools, knowledge graph, semantic search. EU-hosted, free tier.",
-  "version": "3.69.0",
+  "version": "3.69.1",
   "remotes": [
     {
       "type": "streamable-http",

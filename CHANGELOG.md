@@ -1,3 +1,10 @@
+# 3.69.1 (2026-12-14)
+
+- Ask about the connections of one named entity to see incoming and outgoing relationships first.
+- Find a former name even when the fact starts with a list of aliases and continues with another sentence.
+- Preview a replacement by keyword when a date and other details follow in parentheses.
+- Check each tenant-scoped table reference separately during release testing.
+
 # 3.69.0 (2026-12-14)
 
 - Find explicit German objections and alternatives in the selected project. Projectless checks now disclose their scope.
