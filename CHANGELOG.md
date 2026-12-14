@@ -1,3 +1,9 @@
+# 3.69.2 (2026-12-14)
+
+- Read the date after the complete keyword, including commas inside parentheses.
+- Match earlier names to unambiguous aliases even when the name contains a version number.
+- See why a fact needs review and check the number of open facts in private health. Eligible identical retries reuse a pending proposal.
+
 # 3.69.1 (2026-12-14)
 
 - Ask about the connections of one named entity to see incoming and outgoing relationships first.
