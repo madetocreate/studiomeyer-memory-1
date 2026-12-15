@@ -1,3 +1,9 @@
+# 3.70.0 (2026-12-15)
+
+- A new fact can cite a decision by its labelled UUID or unique prefix in the same project. Inspect `decisionReferences` on write and `factReferences` in `nex_link` graph or trace. Superseded decisions stay identifiable. Search ranking and existing links stay unchanged.
+- When proposed wording changes during a merge, check the original submission under `merged-content-drift`. This review alone leaves service health unchanged.
+- Identical retries of a new open review reuse its ID across both entity write tools. A provider failure during a retry remains visible separately.
+
 # 3.69.2 (2026-12-14)
 
 - Read the date after the complete keyword, including commas inside parentheses.
