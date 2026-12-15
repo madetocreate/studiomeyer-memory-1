@@ -1,3 +1,9 @@
+# 3.71.0 (2026-12-16)
+
+- Select the interactive overview with `nex_graph_view` and `{"view":"overview"}`. Search, drag, pinch to zoom and highlight stored connections. Visible counts and totals distinguish partial maps. Radial stays the default.
+- Graph, timeline and replay announce both MCP Apps URI fields and complete initialization. Structured graph data survives extra client fields. A text-only response reports the counts.
+- Document optional decision references in the REST observation result.
+
 # 3.70.0 (2026-12-15)
 
 - A new fact can cite a decision by its labelled UUID or unique prefix in the same project. Inspect `decisionReferences` on write and `factReferences` in `nex_link` graph or trace. Superseded decisions stay identifiable. Search ranking and existing links stay unchanged.
