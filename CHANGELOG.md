@@ -1,3 +1,9 @@
+# 3.72.1 (2026-12-17)
+
+- The import report counts missing or ambiguous relationship endpoints separately from failed lookups and writes. Both are included in the skipped total.
+- Search leaves usage and activation unchanged on abstention by default.
+- The journal records retry reasons and outcomes for malformed replies. Hosted reviews keep their standard confidence threshold.
+
 # 3.72.0 (2026-12-17)
 
 - Attach a lesson to up to eight entities in the same project with `entityIds`. Open an exact entity to see up to three excerpts. A suggested mention is labelled separately and never stored as a link. Use `includeLearnings: false` to hide the excerpts.

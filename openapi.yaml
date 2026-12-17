@@ -17,7 +17,7 @@ info:
     - Pro (9 EUR/month): 50,000 calls/day
     - Team (19 EUR/month): Unlimited calls/day
     - MCP burst: 60 requests/minute/tenant by default, configurable separately.
-  version: 3.72.0
+  version: 3.72.1
   contact:
     name: StudioMeyer
     url: https://studiomeyer.io
