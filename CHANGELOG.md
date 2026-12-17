@@ -1,3 +1,10 @@
+# 3.72.0 (2026-12-17)
+
+- Attach a lesson to up to eight entities in the same project with `entityIds`. Open an exact entity to see up to three excerpts. A suggested mention is labelled separately and never stored as a link. Use `includeLearnings: false` to hide the excerpts.
+- Use `deployment_event` for routine handoffs. Troubleshooting filters routine deploy notices before selecting the top results. The handoff timeline remains available.
+- Imports require unambiguous exact entity names or aliases. An abstained search leaves usage counts and parked lessons unchanged.
+- Unreadable model verdicts receive one retry. Hosted fact review keeps the 0.8 threshold by default. Write responses indicate missing author information.
+
 # 3.71.0 (2026-12-16)
 
 - Select the interactive overview with `nex_graph_view` and `{"view":"overview"}`. Search, drag, pinch to zoom and highlight stored connections. Visible counts and totals distinguish partial maps. Radial stays the default.
