@@ -1,3 +1,8 @@
+# 3.73.1 (2026-12-18)
+
+- Compact replies now include up to three comparison links per current fact on exact, full entity reads. Check the linked project and source before replacing a fact.
+- `nex_entity_observe` returns `INJECTION_DETECTED` for blocked prompt injections in previews and writes. Rejection details identify each input by index without quoting it. Secret checks still report `SECRET_DETECTED`.
+
 # 3.73.0 (2026-12-18)
 
 - New facts stay available in their original wording when the model is unsure or suggests a change. Compare the suggested IDs and project scopes before correcting anything. Older quarantine cases keep their existing review history.
