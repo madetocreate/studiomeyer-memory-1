@@ -1,3 +1,9 @@
+# 3.73.0 (2026-12-18)
+
+- New facts stay available in their original wording when the model is unsure or suggests a change. Compare the suggested IDs and project scopes before correcting anything. Older quarantine cases keep their existing review history.
+- Distinct learnings can coexist across projects. Low quality scores are advisory. Secret and injection checks still apply.
+- Troubleshooting searches filter routine deployment announcements, including legacy decision titles. Failure reports and explicit history searches remain available.
+
 # 3.72.1 (2026-12-17)
 
 - The import report counts missing or ambiguous relationship endpoints separately from failed lookups and writes. Both are included in the skipped total.
