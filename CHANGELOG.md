@@ -1,3 +1,9 @@
+# 3.73.2 (2026-12-18)
+
+- An entity summary now falls back to current matches if there are no matching core facts. The response sets `summaryFallback` and preserves the original core flags.
+- Exact current summaries and full responses show open comparisons. A short message reminds readers to check dates and projects when multiple facts may be valid.
+- Dated reports for distinct releases and issue openings with corresponding later release notes no longer trigger automatic comparison links just because they describe different outcomes.
+
 # 3.73.1 (2026-12-18)
 
 - Compact replies now include up to three comparison links per current fact on exact, full entity reads. Check the linked project and source before replacing a fact.
