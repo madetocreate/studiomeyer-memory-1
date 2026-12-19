@@ -1,3 +1,9 @@
+# 3.73.3 (2026-12-19)
+
+- Entity summaries now show `comparisonsOpen`, the number of distinct open fact pairs matching the filters across all pages. This includes pairs outside the displayed core facts.
+- Dated release checks recognise results expressed as fractions or in words. Conflicting prices or durations still need review even when they appear in release reports.
+- The guide explains why a batch that fails two different content checks returns `OBSERVATION_WRITE_FAILED` and how to find each reason in `data.errors`.
+
 # 3.73.2 (2026-12-18)
 
 - An entity summary now falls back to current matches if there are no matching core facts. The response sets `summaryFallback` and preserves the original core flags.
