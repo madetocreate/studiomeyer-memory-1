@@ -1,3 +1,8 @@
+# 3.73.4 (2026-12-19)
+
+- Hosted confirmation rules and the 56-tool catalog are unchanged. Operators running the local stdio server can set `NEX_CONFIRM_FORMS=off` in its process environment. Reconnect after changing the setting.
+- With this option, preview a controlled change with `dryRun: true`, review the result and repeat the same request with the returned single-use `confirmToken` in place of `dryRun`. The token expires after five minutes. It records an agent action and cannot grant human verification.
+
 # 3.73.3 (2026-12-19)
 
 - Entity summaries now show `comparisonsOpen`, the number of distinct open fact pairs matching the filters across all pages. This includes pairs outside the displayed core facts.
