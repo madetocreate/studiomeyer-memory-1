@@ -11,15 +11,11 @@
 [![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io/servers/io.studiomeyer/memory)
 [![Glama](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory/badges/score.svg)](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory)
 
-## A note from us
+## Which variant?
 
-We have been building tools and systems for ourselves for the past two years. The fact that this repo is small and has few stars is not because it is new. It is because we only just decided to share what we have built. It is not a fresh experiment, it is a long story with a recent commit.
+Use **StudioMeyer Memory** when several devices or agents need the same account and knowledge graph. This repository contains the hosted connector's documentation and examples. Connect an MCP client using the instructions below.
 
-We love building things and sharing them. We do not love social media tactics, growth hacks, or chasing stars and followers. So this repo is small. The code is real, it gets used, issues get answered. Judge for yourself.
-
-If it helps you, sharing, testing, and feedback help us. If it could be better, an issue is more useful. If you build something with it, tell us at hello@studiomeyer.io. That genuinely makes our day.
-
-From a small studio in Palma de Mallorca.
+For a single machine, [**local-memory-mcp**](https://github.com/studiomeyer-io/local-memory-mcp) runs over stdio and stores records in SQLite. Its MIT-licensed source is available there. You can use its 25 tools without an account or API key. The two products have separate stores. The local JSON export works with the local `memory_import` tool. The hosted importer reads the [chat exports listed below](#import).
 
 ## What is this?
 
@@ -136,22 +132,25 @@ Per-category breakdown:
 | multi-session | 92% |
 | single-session-user | 100% |
 
-**Caveat for honesty:** S957b ran against memory-server v3.16.10, before the v3.16.11 cross-project search-leak fix landed (LIVE on production since 2 May 2026). The 86% may be 1-3 percentage points inflated by cross-question help. A clean 50q re-run with the fix in place is the next planned wave once cost-control safeguards in the bench script are wired up. Realistic range after the re-run: **78-86%**.
+**Scope of this result.** The 50-question sample used server v3.16.10. A search bug could return material from other projects, so one question could benefit from another. Version 3.16.11 fixed the bug. The historical score above may be inflated. It measures answers on that sample, independently of the current retrieval checks.
 
 The [StudioMeyer Memory Whitepaper](https://studiomeyer.io/services/memory/whitepaper) describes the benchmark methods and limitations, retrieval on the knowledge graph and confirmation of changes.
 
-**Reference scores from other vendors (publicly published):**
+**LongMemEval reference results**
+
+Question sets, models and retrieval budgets differ across these runs. Mem0 evaluated all 500 questions. Our sample contained 50.
 
 | System | Aggregate | Temporal | Source |
 |--------|-----------|----------|--------|
 | StudioMeyer Memory | 86% | 92% | this README |
-| Mem0 (Managed Platform) | 93.4% | 93.2% | mem0.ai/blog April 2026 — Token-Efficient Memory Algorithm |
-| Mem0 BEAM 10M tokens | 48.6% | 16.3% | mem0.ai/research — production-scale collapse |
+| Mem0 (managed platform, top 200) | 94.4% | 97.0% | [Mem0 results and methodology](https://mem0.ai/blog/the-token-efficient-memory-algorithm-now-has-temporal-reasoning) |
 | Mastra Observational Memory | 94.87% (gpt-5-mini) | — | mastra.ai/blog/observational-memory |
 | Hindsight | 91.4% | 79.7% | published |
 | Zep | 63.8% | — | arXiv 2501.13956 |
 
-**What we are honest about:** in aggregate we sit below Mem0 Managed (93.4%) and Mastra OM with gpt-5-mini (94.87%). Our differentiators are architecture and production behavior — bi-temporal knowledge graph included from the Free tier (Mem0 charges $249/mo for graph features), production-scale stability (Mem0 itself reports 48.6% aggregate / 16.3% temporal at 10M tokens), EU Nuremberg storage + GDPR, and the live interactive 3D knowledge graph as part of the standard tool surface — verified unique among AI memory SaaS as of April 2026.
+**BEAM is a separate benchmark.** At 10 million tokens, Mem0 reports 48.6% overall and 16.3% on temporal reasoning in its [BEAM evaluation](https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/docs/core-concepts/memory-evaluation.mdx#beam). Those results use a different task set from LongMemEval.
+
+StudioMeyer Memory includes the knowledge graph on the Free plan and stores records in Nuremberg, Germany. For Mem0's current plans and graph availability, see [Mem0 pricing](https://mem0.ai/pricing).
 
 ## Pricing
 
