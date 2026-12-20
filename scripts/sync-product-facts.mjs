@@ -9,10 +9,15 @@ if (manifest.tools.names.includes('nex_sm_bridge')) throw new Error('Tool regist
 const hostedToolCount = manifest.tools.count;
 const count = value => value < 0 ? 'Unlimited' : value.toLocaleString('en-US');
 const plans = Object.entries(manifest.plans);
+if (manifest.schemaVersion !== 2) throw new Error('Memory product manifest schema 2 required');
+const included = feature => feature ? 'Yes' : 'No';
 const pricing = [
-  '| Plan | Price | Calls/Day | Learnings | Entities | Knowledge Graph | Agentic Search + AI Reranker |',
-  '|------|-------|-----------|-----------|----------|------------------|------------------------------|',
-  ...plans.map(([id,p]) => `| **${p.name}** | €${p.monthlyEur}${id === 'free' ? ' forever' : '/mo'} | ${count(p.limits.maxApiCallsPerDay)} | ${count(p.limits.maxLearnings)} | ${count(p.limits.maxEntities)} | ✅ | ${id === 'free' ? 'Simple hybrid search' : '✅'} |`),
+  '| Plan | Monthly price | Entities | Active facts | Active learnings | Requests/day | Automatic reranking | Agentic search |',
+  '| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |',
+  ...plans.map(([,p]) => {
+    const l = p.limits;
+    return `| **${p.name}** | €${p.monthlyEur} | ${count(l.maxEntities)} | ${count(l.maxObservations)} | ${count(l.maxLearnings)} | ${count(l.maxApiCallsPerDay)} | ${included(p.search.reranking)} | ${included(p.search.agenticSearch)} |`;
+  }),
 ].join('\n');
 const rateLines=plans.map(([,p])=>`    - ${p.name} (${p.monthlyEur} EUR/month): ${count(p.limits.maxApiCallsPerDay)} calls/day`).join('\n')+`\n    - MCP burst: ${manifest.burstLimit.defaultRequestsPerMinute} requests/minute/tenant by default, configurable separately.`;
 const values={memory_ecosystem_row:`| **[Memory](https://github.com/studiomeyer-io/studiomeyer-memory)** | ${hostedToolCount} | \`${manifest.connection.endpoint.replace('https://','')}\` | Free / ${manifest.plans.pro.monthlyEur}€ / ${manifest.plans.team.monthlyEur}€ |`,hosting_country:manifest.hosting.country,burst_limit:String(manifest.burstLimit.defaultRequestsPerMinute),hosting_city:manifest.hosting.city,hosting_provider:manifest.hosting.provider,hosted_tool_count:String(hostedToolCount),server_version:manifest.serverVersion,pricing_table:pricing,rate_lines:rateLines};

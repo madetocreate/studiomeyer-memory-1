@@ -156,18 +156,20 @@ The [StudioMeyer Memory Whitepaper](https://studiomeyer.io/services/memory/white
 ## Pricing
 
 <!-- product-pricing:start -->
-| Plan | Price | Calls/Day | Learnings | Entities | Knowledge Graph | Agentic Search + AI Reranker |
-|------|-------|-----------|-----------|----------|------------------|------------------------------|
-| **Free** | €0 forever | 5,000 | 1,000 | 100 | ✅ | Simple hybrid search |
-| **Pro** | €9/mo | 50,000 | 25,000 | 1,000 | ✅ | ✅ |
-| **Team** | €19/mo | Unlimited | Unlimited | Unlimited | ✅ | ✅ |
+| Plan | Monthly price | Entities | Active facts | Active learnings | Requests/day | Automatic reranking | Agentic search |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| **Free** | €0 | 100 | 500 | 1,000 | 5,000 | No | No |
+| **Pro** | €9 | 1,000 | 10,000 | 25,000 | 50,000 | Yes | Yes |
+| **Team** | €19 | Unlimited | Unlimited | Unlimited | Unlimited | Yes | Yes |
 <!-- product-pricing:end -->
 
 Every plan includes the knowledge graph and lists the 56 tools in the default hosted profile. Plan limits apply when the tools run.
 
-**What's the difference?** Free uses our hybrid search stack (Trigram + FTS + pgvector + Knowledge-Graph traversal + RRF fusion + temporal decay + per-tenant isolation) — fast, deterministic, no LLM cost. Pro+ adds **agentic retrieval**: an iterative completeness check (Haiku LLM) that detects when a complex query (multi-hop, temporal computation, aggregation, list ordering) needs a refined re-query. On LongMemEval-class benchmarks this lifts recall by 5-10pp on the hardest categories.
+All clients on an account share the default MCP limit of 60 requests per minute. Authenticated requests for connection setup and tool discovery also count toward the daily limit. The service records daily usage asynchronously.
 
-**Compare:** Mem0 charges $249/mo for Graph Memory. We include it from Free.
+Free search runs without a generative language model. Pro and Team can rerank results during search and run a follow-up query. On any plan, you can call `nex_rerank` separately when a provider is configured. Saving a fact, importing data and ending a session may also invoke a model.
+
+All plans support API keys, agent attribution and imports. Imported records count toward storage limits. Free and Pro can store up to ten times their active fact allowance across current facts, older versions and proposals. Archived learnings fall outside the active count. Lifetime licenses have separate terms.
 
 ## Reading and exporting a project
 
