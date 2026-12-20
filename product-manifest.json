@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "name": "StudioMeyer Memory",
-  "serverVersion": "3.73.4",
+  "serverVersion": "3.73.6",
   "apiVersion": "3.0.0",
   "currency": "EUR",
   "billingInterval": "month",
@@ -26,11 +26,11 @@
         "maxLearnings": 1000,
         "maxEntities": 100,
         "maxObservations": 500,
-        "maxApiCallsPerDay": 5000,
-        "maxApiKeys": 1,
-        "agentScoping": false,
-        "rerankPerDay": 0,
-        "importLimit": 1
+        "maxApiCallsPerDay": 5000
+      },
+      "search": {
+        "reranking": false,
+        "agenticSearch": false
       }
     },
     "pro": {
@@ -40,11 +40,11 @@
         "maxLearnings": 25000,
         "maxEntities": 1000,
         "maxObservations": 10000,
-        "maxApiCallsPerDay": 50000,
-        "maxApiKeys": 3,
-        "agentScoping": true,
-        "rerankPerDay": 100,
-        "importLimit": 0
+        "maxApiCallsPerDay": 50000
+      },
+      "search": {
+        "reranking": true,
+        "agenticSearch": true
       }
     },
     "team": {
@@ -54,24 +54,25 @@
         "maxLearnings": -1,
         "maxEntities": -1,
         "maxObservations": -1,
-        "maxApiCallsPerDay": -1,
-        "maxApiKeys": 20,
-        "agentScoping": true,
-        "rerankPerDay": -1,
-        "importLimit": 0
+        "maxApiCallsPerDay": -1
+      },
+      "search": {
+        "reranking": true,
+        "agenticSearch": true
       }
     }
   },
   "limitSemantics": {
     "minusOne": "unlimited",
-    "importLimitZero": "unlimited",
+    "maxLearnings": "Active learnings",
+    "maxObservations": "Current facts. Retained versions and proposals have a separate storage cap of ten times this limit.",
     "dailyApiCalls": "Daily abuse-prevention cap, separate from storage limits and request bursts",
     "appsumo": "Lifetime license tiers have separate limits"
   },
   "limitEnforcement": {
     "maxApiCallsPerDay": {
       "status": "best-effort",
-      "mcp": "Checked before every tools/call",
+      "mcp": "Authenticated requests including initialize and tools/list count. Checked before every tools/call",
       "rest": [
         "POST /api/search",
         "POST /api/learn",
@@ -97,15 +98,6 @@
       ],
       "imports": "Stock quotas checked per inserted record",
       "precision": "Concurrent writes may exceed a pre-checked cap"
-    },
-    "importLimit": {
-      "status": "configuration-only"
-    },
-    "agentScoping": {
-      "status": "configuration-only"
-    },
-    "rerankPerDay": {
-      "status": "configuration-only"
     }
   },
   "burstLimit": {

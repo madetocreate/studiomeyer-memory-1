@@ -1,3 +1,12 @@
+# 3.73.6 (2026-12-20)
+
+- The published plan table includes active fact limits, request rates and search options. Manifest schema 2 drops unused key, import and reranking quotas. Search features are listed under `plans.<plan>.search`.
+- The separate `nex_rerank` tool remains available on Free. Automatic reranking during search is available on Pro and Team.
+
+# 3.73.5 (2026-12-19)
+
+- When you ask for the price of one product, search gives more weight to a statement that names the product and quotes its price or says it is free.
+
 # 3.73.4 (2026-12-19)
 
 - Hosted confirmation rules and the 56-tool catalog are unchanged. Operators running the local stdio server can set `NEX_CONFIRM_FORMS=off` in its process environment. Reconnect after changing the setting.
