@@ -4,6 +4,10 @@
   "title": "StudioMeyer Memory",
   "description": "Shared AI memory with knowledge graphs, semantic search and tools by profile. Free plan available.",
   "version": "{{server_version}}",
+  "repository": {
+    "url": "https://github.com/studiomeyer-io/studiomeyer-memory",
+    "source": "github"
+  },
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "toolCountsByProfile": {{profile_counts}}

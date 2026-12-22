@@ -4,8 +4,6 @@
 
 # StudioMeyer Memory
 
-[![smithery badge](https://smithery.ai/badge/cod-gb2l/StudioMeyer-Memory)](https://smithery.ai/servers/cod-gb2l/StudioMeyer-Memory)
-
 > Save a project decision in one AI client and find it in another. StudioMeyer Memory keeps facts, earlier versions and their connections in a shared knowledge graph.
 
 [![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io/servers/io.studiomeyer/memory)
@@ -19,7 +17,7 @@ For a single machine, [**local-memory-mcp**](https://github.com/studiomeyer-io/l
 
 ## Connect over MCP
 
-Use Streamable HTTP with an API key or sign in with OAuth 2.1. You can sign in with Google, GitHub, Discord or email. For email sign-in, follow the link or enter the eight-digit code from the same message. Start with `https://memory.studiomeyer.io/mcp`. For a smaller set of tools, choose an endpoint below. Your account permissions and client determine which tools you can use. Run `tools/list` on your connection to see the actual list.
+Use Streamable HTTP with an API key or sign in with OAuth 2.1. You can sign in with Google, GitHub, Discord or email. For email sign-in, follow the link or enter the eight-digit code from the same message. Start with `https://memory.studiomeyer.io/mcp?profile=kern` as the recommended slim default (10 core tools, also included in the Free plan). For maintenance or the full admin catalog, choose another endpoint below. Your account permissions and client determine which tools you can use. Run `tools/list` on your connection to see the actual list.
 
 | Profile | Endpoint | Without MCP Apps | With MCP Apps |
 | --- | --- | ---: | ---: |
@@ -33,32 +31,32 @@ Use `kern` to search, save and correct facts. Choose `pflege` to review history,
 ### Claude Desktop / Cowork
 In Settings, open Connectors and add this URL.
 ```
-https://memory.studiomeyer.io/mcp
+https://memory.studiomeyer.io/mcp?profile=kern
 ```
 
 ### Claude Code
 ```bash
-claude mcp add --transport http memory https://memory.studiomeyer.io/mcp
+claude mcp add --transport http memory https://memory.studiomeyer.io/mcp?profile=kern
 ```
 
 ### Cursor
 
-In MCP settings, add an HTTP server, enter `https://memory.studiomeyer.io/mcp` and sign in through the browser.
+In MCP settings, add an HTTP server, enter `https://memory.studiomeyer.io/mcp?profile=kern` and sign in through the browser.
 
 ### Grok Bot
 
 Send this prompt and open the sign-in card in the chat.
 
-> Set up StudioMeyer Memory for me at https://memory.studiomeyer.io/mcp and read nex_guide after I sign in.
+> Set up StudioMeyer Memory for me at https://memory.studiomeyer.io/mcp?profile=kern and read nex_guide after I sign in.
 
 ### ChatGPT
 
-Your workspace needs permission to add custom MCP servers. On the web, open Plugins, add a custom MCP server and enter `https://memory.studiomeyer.io/mcp`. Choose OAuth, review the access request and sign in. Check which tools are available before using them in chat.
+Your workspace needs permission to add custom MCP servers. On the web, open Plugins, add a custom MCP server and enter `https://memory.studiomeyer.io/mcp?profile=kern`. Choose OAuth, review the access request and sign in. Check which tools are available before using them in chat.
 
 ### Other clients using a local bridge
 
 ```bash
-npx mcp-remote https://memory.studiomeyer.io/mcp
+npx mcp-remote https://memory.studiomeyer.io/mcp?profile=kern
 ```
 
 
