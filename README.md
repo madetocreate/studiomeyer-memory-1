@@ -156,7 +156,13 @@ The [Memory whitepaper, chapters 4 and 5](https://studiomeyer.io/whitepapers/mem
 <!-- product-pricing:start -->
 [Monthly prices for new subscriptions](https://studiomeyer.io/en/services/memory#pricing) · Free €0, Pro €19, Team €59, Custom on request.
 
-Free and Pro each cover one person. Team includes five people. Each additional seat costs about €12 per month. AI agents share the account limits and do not use seats.
+Free and Pro each cover one person. Team includes five people, including the owner. Ask about additional seats at around €12 per person per month. AI agents share the account limits and do not use seats.
+
+### Connect your team
+
+1. **Owner.** Sign in to [Memory → Team](https://studiomeyer.io/en/portal/memory/team) with the email you used at checkout. Invite up to four people by email and choose read or edit access. Each pending invitation reserves a seat for seven days. People you add can read the existing knowledge in your Memory.
+2. **Member.** Open your invitation and accept it in the portal with the invited email address. You do not need your own subscription. [Connect your AI app](https://studiomeyer.io/en/services/memory#connect) using that same address, then choose the team. If you already have a personal connection, reconnect to choose. Personal data in your own Memory stays separate.
+3. **Permissions.** Readers can search and read team knowledge. Editors can also add and change it. After a role change, reconnect your app. Removing a member or leaving a team ends access.
 
 Existing subscriptions and lifetime licenses retain their terms.
 <!-- product-pricing:end -->

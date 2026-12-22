@@ -21,7 +21,7 @@ info:
     - The default MCP burst limit is 60 requests per minute per account.
 
     Use `GET /api/account` to check your limits and usage.
-  version: 3.74.3
+  version: 3.74.4
   contact:
     name: StudioMeyer
     url: https://studiomeyer.io

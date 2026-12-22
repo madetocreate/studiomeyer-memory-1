@@ -1,3 +1,8 @@
+# 3.74.4 (2026-12-22)
+
+- Invite people by email in the [team portal](https://studiomeyer.io/en/portal/memory/team). Members sign in with their own address and select the shared Memory in their AI app.
+- Owners can manage reader and editor access. The five included seats cover the owner and up to four invited people.
+
 # 3.74.3 (2026-12-22)
 
 - After checkout, the Memory portal opens. Cancelling checkout returns you to the plans. Check your subscription status in the portal to confirm the payment.
