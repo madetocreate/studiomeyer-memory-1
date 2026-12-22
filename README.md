@@ -19,7 +19,7 @@ For a single machine, [**local-memory-mcp**](https://github.com/studiomeyer-io/l
 
 ## Connect over MCP
 
-Use Streamable HTTP with an API key or sign in with OAuth 2.1. Start with `https://memory.studiomeyer.io/mcp`. For a smaller set of tools, choose an endpoint below. Your account permissions and client determine which tools you can use. Run `tools/list` on your connection to see the actual list.
+Use Streamable HTTP with an API key or sign in with OAuth 2.1. You can sign in with Google, GitHub, Discord or email. For email sign-in, follow the link or enter the eight-digit code from the same message. Start with `https://memory.studiomeyer.io/mcp`. For a smaller set of tools, choose an endpoint below. Your account permissions and client determine which tools you can use. Run `tools/list` on your connection to see the actual list.
 
 | Profile | Endpoint | Without MCP Apps | With MCP Apps |
 | --- | --- | ---: | ---: |
@@ -136,6 +136,9 @@ Generate a typed client from the [hosted REST OpenAPI specification](https://mem
 - **Shared Knowledge Graph** · one graph, multiple agents
 
 ### Import
+
+The [portal](https://studiomeyer.io/en/portal/memory) and the REST API support different import formats. The following options apply to `POST /api/import`.
+
 - **5 platforms** · ChatGPT, Claude, Gemini, GitHub Copilot, Perplexity
 - **LLM extraction** · entities, learnings, decisions, relations
 - **Preview mode** · analyze before importing
@@ -238,14 +241,14 @@ limit can still preview a change. Saving a further version requires available ca
 
 [product-manifest.json](product-manifest.json) lists prices, service limits and the tool names for each profile, with and without MCP Apps. The Postman collection covers REST operations.
 
-Run `node scripts/sync-product-facts.mjs --check` before publishing documentation.
+Run `node scripts/sync-product-facts.mjs --check` before publishing documentation. Test the Python example offline with `python -m unittest discover -s examples` after installing Requests.
 On a new server release, export its manifest, run the script without `--check`,
 and review the resulting diff. Daily plan limits are separate from the configurable
 MCP request burst limit (default 60 requests per minute per tenant).
 
 ## Security
 
-- Sign in with an email link or authorize a compatible MCP client via OAuth 2.1 with PKCE. The available Memory scopes are `memory:read`, `memory:write`, `memory:maintain`.
+- Authorize a compatible MCP client via OAuth 2.1 with PKCE. The available Memory scopes are `memory:read`, `memory:write`, `memory:maintain`.
 - The hosted service uses HTTPS and stores data in PostgreSQL at Hetzner in Nuremberg, Germany.
 - The application filters requests by account. PostgreSQL row-level security also applies to hosted Memory content tables.
 - Embeddings and optional AI features may send relevant content to configured model providers outside the EU.
@@ -260,7 +263,7 @@ See the [examples/](examples/) folder:
 - CrewAI multi-agent
 - TypeScript basic
 - ChatGPT import
-- Official SDK usage
+- [Check monthly prices with Python](examples/06-sdk-usage.py) using the public catalog. This example needs no API key.
 
 ## Resources
 

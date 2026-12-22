@@ -1,22 +1,19 @@
-"""
-StudioMeyer Memory \u2014 Official SDK Example
+"""Read the current monthly plans from the public StudioMeyer Memory catalog."""
 
-Install: pip install nex-memory
-Docs: https://memory.studiomeyer.io
-"""
+import requests
 
-import os
-from nex_memory import NexMemoryClient
 
-memory = NexMemoryClient(api_key=os.getenv("NEX_API_KEY", "nex_your_key_here"))
+def monthly_plans() -> list[str]:
+    response = requests.get("https://memory.studiomeyer.io/api", timeout=15)
+    response.raise_for_status()
+    product = response.json()["product"]
+    lines = []
+    for plan in product["plans"].values():
+        amount = plan["monthlyEur"]
+        price = plan["availability"] if amount is None else f"€{amount} per month"
+        lines.append(f"{plan['name']} · {price}")
+    return lines
 
-with memory:
-    memory.learn(category="architecture", content="API uses token bucket at 5000 req/min", tags=["api"], confidence=0.9)
-    memory.entity(name="Redis", entity_type="tool", observations=["In-memory store", "Used for caching"])
-    memory.decide(title="Redis for rate limiting", decision="Redis token bucket", reasoning="Sub-ms latency required")
 
-    results = memory.search(query="rate limiting", limit=5)
-    for r in results.results:
-        print(f"  [{r.type}] {r.content[:80]}")
-
-print("Done!")
+if __name__ == "__main__":
+    print("\n".join(monthly_plans()))

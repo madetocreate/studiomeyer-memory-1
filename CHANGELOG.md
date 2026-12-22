@@ -1,3 +1,21 @@
+# 3.74.3 (2026-12-22)
+
+- After checkout, the Memory portal opens. Cancelling checkout returns you to the plans. Check your subscription status in the portal to confirm the payment.
+- The [public catalog example](examples/06-sdk-usage.py) reads monthly prices without an account or API key.
+
+# 3.74.2 (2026-12-22)
+
+- New monthly subscriptions use Free €0, Pro €19 for one person, Team €59 for five people or Custom on request. Existing subscriptions and lifetime licenses retain their terms. The [service limits](README.md#service-limits) are listed separately.
+
+# 3.74.0 and 3.74.1 (2026-12-22)
+
+- Choose the ten-tool `kern` profile or the eighteen-tool `pflege` profile on eligible plans. MCP Apps can add two views to each. The full catalog and the four directory operations remain available to authorized clients.
+- Memory checks access scopes and seat limits on the server. Paid accounts can use their own OpenRouter and Jina keys.
+
+# 3.73.8 (2026-12-21)
+
+- Hosted content queries run under the signed-in account. PostgreSQL row-level security and application filters both enforce this boundary.
+
 # 3.73.6 (2026-12-20)
 
 - The published plan table includes active fact limits, request rates and search options. Manifest schema 2 drops unused key, import and reranking quotas. Search features are listed under `plans.<plan>.search`.

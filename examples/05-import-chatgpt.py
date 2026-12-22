@@ -1,36 +1,61 @@
-"""
-StudioMeyer Memory \u2014 Import ChatGPT History
+"""Preview a ChatGPT export. Add --import to save records after analysis."""
 
-Step 1: Export from ChatGPT (Settings \u2192 Data Controls \u2192 Export)
-Step 2: python import-chatgpt.py conversations.json --import
+import argparse
+import os
+from pathlib import Path
 
-Docs: https://memory.studiomeyer.io
-"""
+import requests
 
-import json, os, sys, requests
 
-API_URL = os.getenv("NEX_API_URL", "https://memory.studiomeyer.io")
-API_KEY = os.getenv("NEX_API_KEY", "nex_your_key_here")
-headers = {"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"}
+def send_export(data: str, action: str) -> dict:
+    key = os.getenv("NEX_API_KEY")
+    if not key:
+        raise ValueError("Set NEX_API_KEY before sending an export.")
+    origin = os.getenv("NEX_API_URL", "https://memory.studiomeyer.io").rstrip("/")
+    response = requests.post(
+        f"{origin}/api/import",
+        headers={"Authorization": f"Bearer {key}"},
+        json={"data": data, "action": action, "platform": "chatgpt"},
+        timeout=120,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if not isinstance(result, dict) or result.get("success") is not True:
+        raise ValueError(f"Memory rejected the {action} request.")
+    for warning in result.get("warnings", []):
+        print(f"Warning: {warning}")
+    return result
+
 
 def import_chatgpt(file_path: str, dry_run: bool = True):
-    with open(file_path, "r", encoding="utf-8") as f:
-        data = f.read()
-
-    print("Analyzing...")
-    analysis = requests.post(f"{API_URL}/api/import", headers=headers, json={"data": data, "action": "analyze", "platform": "chatgpt"}).json()
-    stats = analysis.get("stats", {})
-    print(f"  {stats.get('conversations', 0)} conversations, {stats.get('learnings', 0)} learnings, {stats.get('entities', 0)} entities")
-
-    if dry_run:
-        print("[DRY RUN] Run with --import to import.")
+    data = Path(file_path).read_text(encoding="utf-8")
+    analysis = send_export(data, "analyze")
+    total = analysis["stats"]["totalConversations"]
+    if type(total) is not int or total < 0:
+        raise ValueError("Invalid conversation count.")
+    if not total:
+        print("No conversations found. Nothing was imported.")
         return
+    preview = analysis["preview"]
+    if not isinstance(preview, dict) or not all(
+        isinstance(preview.get(key), list) for key in ("learnings", "entities")
+    ):
+        raise ValueError("The server did not return a valid preview.")
+    print(f"Found {total} conversations. Analysis covers up to 50.")
+    print(f"Preview counts: learnings={len(preview['learnings'])}, entities={len(preview['entities'])}.")
+    if dry_run:
+        print("Run with --import to save records.")
+        return
+    result = send_export(data, "import")
+    print("Imported counts:", result["imported"])
 
-    result = requests.post(f"{API_URL}/api/import", headers=headers, json={"data": data, "action": "import", "platform": "chatgpt"}).json()
-    print(f"  Success: {result.get('success')}")
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Usage: python import-chatgpt.py conversations.json [--import]")
-        sys.exit(1)
-    import_chatgpt(sys.argv[1], dry_run="--import" not in sys.argv)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("file", help="Path to conversations.json")
+    parser.add_argument("--import", dest="save", action="store_true")
+    args = parser.parse_args()
+    try:
+        import_chatgpt(args.file, dry_run=not args.save)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.exit(1, f"Could not complete the request. {error}\n")
