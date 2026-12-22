@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "name": "StudioMeyer Memory",
-  "serverVersion": "3.74.4",
+  "serverVersion": "3.74.5",
   "apiVersion": "3.0.0",
   "currency": "EUR",
   "billingInterval": "month",
@@ -31,7 +31,21 @@
       "search": {
         "reranking": false,
         "agenticSearch": false
-      }
+      },
+      "includedHumanSeats": 1,
+      "seatLimitEnforced": false,
+      "profileLimitEnforced": false,
+      "byok": [],
+      "providerBudget": {
+        "embeddings": "not-enforced",
+        "llm": "not-included"
+      },
+      "requestsPerMinute": 60,
+      "profiles": [
+        "kern",
+        "pflege",
+        "admin"
+      ]
     },
     "pro": {
       "name": "Pro",
@@ -45,7 +59,24 @@
       "search": {
         "reranking": true,
         "agenticSearch": true
-      }
+      },
+      "includedHumanSeats": 1,
+      "seatLimitEnforced": false,
+      "profileLimitEnforced": false,
+      "byok": [
+        "openrouter",
+        "jina"
+      ],
+      "providerBudget": {
+        "embeddings": "not-enforced",
+        "llm": "not-enforced"
+      },
+      "requestsPerMinute": 60,
+      "profiles": [
+        "kern",
+        "pflege",
+        "admin"
+      ]
     },
     "team": {
       "name": "Team",
@@ -59,7 +90,25 @@
       "search": {
         "reranking": true,
         "agenticSearch": true
-      }
+      },
+      "includedHumanSeats": 5,
+      "seatLimitEnforced": true,
+      "humanSeats": 5,
+      "profileLimitEnforced": false,
+      "byok": [
+        "openrouter",
+        "jina"
+      ],
+      "providerBudget": {
+        "embeddings": "not-enforced",
+        "llm": "not-enforced"
+      },
+      "requestsPerMinute": 60,
+      "profiles": [
+        "kern",
+        "pflege",
+        "admin"
+      ]
     },
     "custom": {
       "name": "Custom",
@@ -73,6 +122,7 @@
     }
   },
   "existingAccounts": "Existing subscriptions and lifetime licenses retain their terms.",
+  "seats": "Human members sharing a tenant, including its owner. Agents do not use seats. Included seats describe the offer. humanSeats limits additional membership. Team invitations count pending and existing seats.",
   "profiles": {
     "kern": {
       "count": 10,

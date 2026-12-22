@@ -1,3 +1,8 @@
+# 3.74.5 (2026-12-22)
+
+- Check provider budget status, supported keys and access limits with `GET /api/account`. Tool profiles change the list of tools your app sees. Your account permissions still apply.
+- Free supports semantic search and basic REST imports without generative AI. The [service limits](README.md#service-limits) explain when paid plans can use a language model and which calls use a personal key.
+
 # 3.74.4 (2026-12-22)
 
 - Invite people by email in the [team portal](https://studiomeyer.io/en/portal/memory/team). Members sign in with their own address and select the shared Memory in their AI app.
