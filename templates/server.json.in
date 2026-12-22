@@ -4,6 +4,11 @@
   "title": "StudioMeyer Memory",
   "description": "Shared AI memory with knowledge graphs, semantic search and tools by profile. Free plan available.",
   "version": "{{server_version}}",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "toolCountsByProfile": {{profile_counts}}
+    }
+  },
   "remotes": [
     {
       "type": "streamable-http",

@@ -59,6 +59,8 @@ const values = {
   monthly_prices: prices,
   existing_accounts: manifest.existingAccounts,
   profile_table: profileTable,
+  profile_counts: JSON.stringify(Object.fromEntries(Object.entries(profiles).map(([name, p]) =>
+    [name, { withoutApps: p.count, withApps: p.withApps.count }]))),
   directory_tools: profiles.directory.names.map(tool => `\`${tool}\``).join(', '),
   limit_table: limits,
   rate_lines: rateLines,

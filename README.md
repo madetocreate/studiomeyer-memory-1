@@ -28,7 +28,7 @@ Use Streamable HTTP with an API key or sign in with OAuth 2.1. Start with `https
 | `admin` (default) | `https://memory.studiomeyer.io/mcp` | 56 | 56 |
 | `directory` | `https://memory.studiomeyer.io/mcp-directory` | 4 | 4 |
 
-Use `kern` to search, save and correct facts. Choose `pflege` to review history, merge entities or replay a session. Clients with MCP Apps can display a graph and timeline. The directory connection exposes three read tools and one explicit save action (`find_entities`, `get_entity`, `recall_memory`, `save_memory`).
+Use `kern` to search, save and correct facts. Pro and Team users can choose `pflege` to review history, merge entries or replay a session. The full `admin` catalog is intended for administrators and existing integrations. Clients with MCP Apps can display a graph and timeline. The directory connection exposes three read tools and one explicit save action (`find_entities`, `get_entity`, `recall_memory`, `save_memory`).
 
 ### Claude Desktop / Cowork
 In Settings, open Connectors and add this URL.
@@ -41,7 +41,22 @@ https://memory.studiomeyer.io/mcp
 claude mcp add --transport http memory https://memory.studiomeyer.io/mcp
 ```
 
-### Cursor / VS Code / Windsurf / Zed
+### Cursor
+
+In MCP settings, add an HTTP server, enter `https://memory.studiomeyer.io/mcp` and sign in through the browser.
+
+### Grok Bot
+
+Send this prompt and open the sign-in card in the chat.
+
+> Set up StudioMeyer Memory for me at https://memory.studiomeyer.io/mcp and read nex_guide after I sign in.
+
+### ChatGPT
+
+Your workspace needs permission to add custom MCP servers. On the web, open Plugins, add a custom MCP server and enter `https://memory.studiomeyer.io/mcp`. Choose OAuth, review the access request and sign in. Check which tools are available before using them in chat.
+
+### Other clients using a local bridge
+
 ```bash
 npx mcp-remote https://memory.studiomeyer.io/mcp
 ```
@@ -125,42 +140,20 @@ Generate a typed client from the [hosted REST OpenAPI specification](https://mem
 - **LLM extraction** · entities, learnings, decisions, relations
 - **Preview mode** · analyze before importing
 
-## Benchmark · LongMemEval
+## LongMemEval-S results
 
-**86% on LongMemEval 50q stratified, GPT-4o judged** (1 May 2026, Anthropic Sonnet 4.6 as answer generator).
+On 21 December 2026 we ran all 500 questions from the filtered LongMemEval-S set in an isolated evaluation. The original GPT-4o judge accepted **462 of 500 answers (92.4%)**, including 30 correct abstentions. It accepted 412 of the 450 answers to questions we had not previously examined.
 
-Per-category breakdown:
+An experimental adapter selected conversation turns for each question. OpenAI Luna read those turns and wrote the answers. The test excluded conversations belonging to other questions. The score describes this specific setup. It does not measure accuracy in a live Memory account.
 
-| Category | Score |
-|----------|-------|
-| temporal-reasoning | 92% |
-| multi-session | 92% |
-| single-session-user | 100% |
-
-**Scope of this result.** The 50-question sample used server v3.16.10. A search bug could return material from other projects, so one question could benefit from another. Version 3.16.11 fixed the bug. The historical score above may be inflated. It measures answers on that sample, independently of the current retrieval checks.
-
-The [StudioMeyer Memory Whitepaper](https://studiomeyer.io/services/memory/whitepaper) describes the benchmark methods and limitations, retrieval on the knowledge graph and confirmation of changes.
-
-**LongMemEval reference results**
-
-Question sets, models and retrieval budgets differ across these runs. Mem0 evaluated all 500 questions. Our sample contained 50.
-
-| System | Aggregate | Temporal | Source |
-|--------|-----------|----------|--------|
-| StudioMeyer Memory | 86% | 92% | this README |
-| Mem0 (managed platform, top 200) | 94.4% | 97.0% | [Mem0 results and methodology](https://mem0.ai/blog/the-token-efficient-memory-algorithm-now-has-temporal-reasoning) |
-| Mastra Observational Memory | 94.87% (gpt-5-mini) | Not reported | mastra.ai/blog/observational-memory |
-| Hindsight | 91.4% | 79.7% | published |
-| Zep | 63.8% | Not reported | arXiv 2501.13956 |
-
-**BEAM is a separate benchmark.** At 10 million tokens, Mem0 reports 48.6% overall and 16.3% on temporal reasoning in its [BEAM evaluation](https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/docs/core-concepts/memory-evaluation.mdx#beam). Those results use a different task set from LongMemEval.
-
-StudioMeyer Memory includes the knowledge graph on the Free plan and stores records in Nuremberg, Germany. For Mem0's current plans and graph availability, see [Mem0 pricing](https://mem0.ai/pricing).
+The [Memory whitepaper, chapters 4 and 5](https://studiomeyer.io/whitepapers/memory.pdf) documents the selection method, models, scoring criteria and limitations.
 
 ## Pricing
 
 <!-- product-pricing:start -->
 [Monthly prices for new subscriptions](https://studiomeyer.io/en/services/memory#pricing) · Free €0, Pro €19, Team €59, Custom on request.
+
+Free and Pro each cover one person. Team includes five people. Each additional seat costs about €12 per month. AI agents share the account limits and do not use seats.
 
 Existing subscriptions and lifetime licenses retain their terms.
 <!-- product-pricing:end -->
