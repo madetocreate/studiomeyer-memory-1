@@ -28,7 +28,7 @@ Use Streamable HTTP with an API key or sign in with OAuth 2.1. You can sign in w
 | `admin` (default) | `https://memory.studiomeyer.io/mcp` | 56 | 56 |
 | `directory` | `https://memory.studiomeyer.io/mcp-directory` | 4 | 4 |
 
-Use `kern` to search, save and correct facts. Pro and Team users can choose `pflege` to review history, merge entries or replay a session. The full `admin` catalog is intended for administrators and existing integrations. Clients with MCP Apps can display a graph and timeline. The directory connection exposes three read tools and one explicit save action (`find_entities`, `get_entity`, `recall_memory`, `save_memory`).
+Use `kern` to search, save and correct facts. Choose `pflege` to review history, merge entries or replay a session. The full `admin` catalog is intended for administrators and existing integrations. Choosing a profile changes the tool list. It grants no additional permissions or paid features. Clients with MCP Apps can display a graph and timeline. The directory connection exposes three read tools and one explicit save action (`find_entities`, `get_entity`, `recall_memory`, `save_memory`).
 
 ### Claude Desktop / Cowork
 In Settings, open Connectors and add this URL.
@@ -137,10 +137,10 @@ Generate a typed client from the [hosted REST OpenAPI specification](https://mem
 
 ### Import
 
-The [portal](https://studiomeyer.io/en/portal/memory) and the REST API support different import formats. The following options apply to `POST /api/import`.
+The [portal](https://studiomeyer.io/en/portal/memory) and the REST API support different import formats. Portal imports require Pro or Team. All three standard plans support `POST /api/import` with the following options.
 
 - **5 platforms** · ChatGPT, Claude, Gemini, GitHub Copilot, Perplexity
-- **LLM extraction** · entities, learnings, decisions, relations
+- **Optional AI extraction** · Pro and Team can extract entities, learnings, decisions and relations. Set `extractWithLLM` to `false` for basic extraction, including in previews. Free always uses basic extraction.
 - **Preview mode** · analyze before importing
 
 ## LongMemEval-S results
@@ -169,7 +169,7 @@ Existing subscriptions and lifetime licenses retain their terms.
 
 ### Service limits
 
-The current service limits for Free, Pro and Team are listed below. Custom limits follow your contract. Check `GET /api/account` for the limits and usage on your account.
+The current service limits for Free, Pro and Team are listed below. Custom limits follow your contract. Check `GET /api/account` for your limits, access scopes, supported provider keys and whether Memory enforces a separate AI budget on your account.
 
 | Plan | Entities | Active facts | Active learnings | Requests/day | Automatic reranking | Agentic search |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
@@ -179,9 +179,13 @@ The current service limits for Free, Pro and Team are listed below. Custom limit
 
 All clients on an account share the default MCP limit of 60 requests per minute. Authenticated requests for connection setup and tool discovery also count toward the daily limit. The service records daily usage asynchronously.
 
-Free search runs without a generative language model. Pro and Team can rerank results during search and run a follow-up query. If your profile lists `nex_rerank`, you can call it separately with a configured provider. Saving a fact, importing data and ending a session may also invoke a model.
+**Free.** Semantic search and storage can use embeddings. Free runs without generative AI or reranking, including when you save facts, import data or end a session.
 
-All plans support API keys, agent attribution and imports. Imported records count toward storage limits. Free and Pro can store up to ten times their active fact allowance across current facts, older versions and proposals. Archived learnings fall outside the active count.
+**Pro and Team.** Saving a fact, previewing or importing data and ending a session can use a language model. Depending on the provider and your settings, search can rerank results or issue a follow-up query. If your profile lists `nex_rerank`, you can also call it separately with a configured provider.
+
+**Provider keys.** Pro and Team can use their own OpenRouter and Jina keys. The provider bills the key owner for calls made with that key. Hosted embeddings and chat responses in the web portal use separate service credentials. The account field `providerBudget` reports the status of hosted embeddings and language model limits. It does not show a balance or remaining credits.
+
+All three standard plans support API keys, agent attribution and REST imports. Imported records count toward storage limits. Free and Pro can store up to ten times their active fact allowance across current facts, older versions and proposals. Archived learnings fall outside the active count.
 
 ## Reading and exporting a project
 

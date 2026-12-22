@@ -20,8 +20,8 @@ info:
     - Custom limits follow your contract.
     - The default MCP burst limit is 60 requests per minute per account.
 
-    Use `GET /api/account` to check your limits and usage.
-  version: 3.74.4
+    Use `GET /api/account` to check your limits, scopes and provider budget status.
+  version: 3.74.5
   contact:
     name: StudioMeyer
     url: https://studiomeyer.io
@@ -112,10 +112,120 @@ paths:
               schema:
                 type: object
                 properties:
-                  email: { type: string }
-                  plan: { type: string, enum: [free, pro, team] }
-                  limits: { type: object }
-                  usage: { type: object }
+                  email:
+                    type: string
+                  plan:
+                    type: string
+                    enum:
+                    - free
+                    - pro
+                    - team
+                    - custom
+                  paid:
+                    type: boolean
+                  planSource:
+                    type: string
+                  scopes:
+                    type: array
+                    items:
+                      type: string
+                  profile:
+                    type: string
+                  humanSeats:
+                    type: integer
+                  seatLimitEnforced:
+                    type: boolean
+                  profileLimitEnforced:
+                    type: boolean
+                  byok:
+                    type: array
+                    items:
+                      type: string
+                  providerBudget:
+                    type: object
+                    properties:
+                      embeddings:
+                        type: string
+                        enum:
+                        - not-enforced
+                        - enforced
+                        - unavailable
+                      llm:
+                        type: string
+                        enum:
+                        - not-included
+                        - not-enforced
+                        - enforced
+                        - unavailable
+                    required:
+                    - embeddings
+                    - llm
+                  appsumoTier:
+                    type: integer
+                  active:
+                    type: boolean
+                  limits:
+                    type: object
+                    properties:
+                      learnings:
+                        type:
+                        - integer
+                        - string
+                      entities:
+                        type:
+                        - integer
+                        - string
+                      observations:
+                        type:
+                        - integer
+                        - string
+                      apiCallsPerDay:
+                        type:
+                        - integer
+                        - string
+                      apiKeys:
+                        type: integer
+                        description: Legacy field. -1 indicates no separately enforced key count.
+                      agentScoping:
+                        type: boolean
+                        description: Legacy field. Agent attribution is available across plans.
+                      agenticSearch:
+                        type: boolean
+                      reranking:
+                        type: string
+                        description: Integrated search reranking
+                      standaloneRerank:
+                        type: boolean
+                      requestsPerMinute:
+                        type: integer
+                      writesPerDay:
+                        type: integer
+                      sessionEndsPerDay:
+                        type: integer
+                      importsPerDay:
+                        type: integer
+                      storedLearnings:
+                        type: integer
+                      factCharacters:
+                        type: integer
+                    required:
+                    - learnings
+                    - entities
+                    - observations
+                    - apiCallsPerDay
+                    - apiKeys
+                    - agentScoping
+                    - agenticSearch
+                    - reranking
+                    - standaloneRerank
+                    - requestsPerMinute
+                required:
+                - email
+                - plan
+                - paid
+                - planSource
+                - active
+                - limits
 
   /api/checkout:
     post:
