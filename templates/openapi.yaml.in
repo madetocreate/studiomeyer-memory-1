@@ -2,18 +2,23 @@ openapi: 3.1.0
 info:
   title: StudioMeyer Memory API
   description: |
-    The default hosted MCP endpoint lists {{hosted_tool_count}} tools. This REST reference also covers signup, verification, import and checkout. The running server publishes its supported data API at https://memory.studiomeyer.io/openapi.json.
+    This REST reference covers signup, verification, import and checkout. The running server publishes its supported data API at {{origin}}/openapi.json.
 
     ## Authentication
-    All authenticated endpoints require a Bearer token in the `Authorization` header.
-    Get your API key by calling `POST /api/signup` with your email.
+    Sign up with `POST /api/signup` and verify your email. Send your API key as a Bearer token in the `Authorization` header for authenticated requests.
 
-    ## MCP Protocol
-    For MCP-native access (Claude Desktop, Cursor, VS Code), connect to:
-    `https://memory.studiomeyer.io/mcp`
+    ## MCP
+    Connect to `{{endpoint}}` over Streamable HTTP. Run `tools/list` to see which tools your profile and client support.
 
-    ## Rate Limits
+    ## Monthly prices for new subscriptions
+    {{monthly_prices}}. {{existing_accounts}}
+
+    ## Service limits
 {{rate_lines}}
+    - Custom limits follow your contract.
+    - The default MCP burst limit is {{burst_limit}} requests per minute per account.
+
+    Use `GET /api/account` to check your limits and usage.
   version: {{server_version}}
   contact:
     name: StudioMeyer
@@ -24,7 +29,7 @@ info:
     url: https://memory.studiomeyer.io/terms
 
 servers:
-  - url: https://memory.studiomeyer.io
+  - url: {{origin}}
     description: Production ({{hosting_provider}} {{hosting_city}}, {{hosting_country}}, EU)
 
 security:
@@ -353,7 +358,7 @@ paths:
   /api/export:
     get:
       tags: [Export]
-      summary: Export All Data
+      summary: Export a limited Markdown snapshot
       operationId: exportData
       responses:
         '200':

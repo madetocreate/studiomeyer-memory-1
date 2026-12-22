@@ -1,15 +1,16 @@
 # StudioMeyer Ecosystem
 
-StudioMeyer Memory works best with the rest of the suite. All products share the same account via Magic Link.
+Authorize each MCP service with its own credentials.
 
-## MCP Server Products
+## MCP services
 
-| Product | Tools | Connect | Pricing |
-|---------|-------|---------|---------|
-{{memory_ecosystem_row}}
-| **[CRM](https://github.com/studiomeyer-io/studiomeyer-crm)** | 37 | `crm.studiomeyer.io/mcp` | Free / 9€ / 19€ |
-| **[GEO](https://github.com/studiomeyer-io/studiomeyer-geo)** | 30 | `geo.studiomeyer.io/mcp` | Free |
-| **[Crew](https://github.com/studiomeyer-io/studiomeyer-crew)** | 16 | `crew.studiomeyer.io/mcp` | Free |
+| Product | Connect | Monthly pricing |
+| --- | --- | --- |
+| **[Memory](https://github.com/studiomeyer-io/studiomeyer-memory)** | `{{endpoint}}` | {{monthly_prices}} |
+| **[CRM](https://github.com/studiomeyer-io/studiomeyer-crm)** | `https://crm.studiomeyer.io/mcp` | [CRM plans](https://studiomeyer.io/en/services/crm) |
+| **[RAG](https://studiomeyer.io/en/services/rag)** | `https://rag.studiomeyer.io/mcp` | [RAG plans](https://studiomeyer.io/en/services/rag) |
+
+Memory prices apply to new subscriptions. {{existing_accounts}} See the [Memory profile table](README.md#connect-over-mcp) and use `tools/list` to check which tools your connection exposes.
 
 ## Claude Code Plugin Suite
 
@@ -31,8 +32,8 @@ Install everything with one command:
 
 ## How Memory connects
 
-Memory is the persistence layer. CRM stores contact data, GEO tracks AI visibility, Crew provides personas — and Memory remembers everything across sessions. Connect all four for a complete AI workspace.
+Use Memory for project facts and decisions, CRM for contacts and follow-ups, and RAG to check original document passages.
 
 ---
 
-Built by [StudioMeyer](https://studiomeyer.io) — AI agency from Mallorca, Spain.
+Built by [StudioMeyer](https://studiomeyer.io) · AI agency from Mallorca, Spain.

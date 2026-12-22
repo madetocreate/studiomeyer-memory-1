@@ -2,22 +2,26 @@ openapi: 3.1.0
 info:
   title: StudioMeyer Memory API
   description: |
-    The default hosted MCP endpoint lists 56 tools. This REST reference also covers signup, verification, import and checkout. The running server publishes its supported data API at https://memory.studiomeyer.io/openapi.json.
+    This REST reference covers signup, verification, import and checkout. The running server publishes its supported data API at https://memory.studiomeyer.io/openapi.json.
 
     ## Authentication
-    All authenticated endpoints require a Bearer token in the `Authorization` header.
-    Get your API key by calling `POST /api/signup` with your email.
+    Sign up with `POST /api/signup` and verify your email. Send your API key as a Bearer token in the `Authorization` header for authenticated requests.
 
-    ## MCP Protocol
-    For MCP-native access (Claude Desktop, Cursor, VS Code), connect to:
-    `https://memory.studiomeyer.io/mcp`
+    ## MCP
+    Connect to `https://memory.studiomeyer.io/mcp` over Streamable HTTP. Run `tools/list` to see which tools your profile and client support.
 
-    ## Rate Limits
-    - Free (0 EUR/month): 5,000 calls/day
-    - Pro (9 EUR/month): 50,000 calls/day
-    - Team (19 EUR/month): Unlimited calls/day
-    - MCP burst: 60 requests/minute/tenant by default, configurable separately.
-  version: 3.73.6
+    ## Monthly prices for new subscriptions
+    Free €0, Pro €19, Team €59, Custom on request. Existing subscriptions and lifetime licenses retain their terms.
+
+    ## Service limits
+    - Free: 5,000 calls/day
+    - Pro: 50,000 calls/day
+    - Team: Unlimited calls/day
+    - Custom limits follow your contract.
+    - The default MCP burst limit is 60 requests per minute per account.
+
+    Use `GET /api/account` to check your limits and usage.
+  version: 3.74.3
   contact:
     name: StudioMeyer
     url: https://studiomeyer.io
@@ -356,7 +360,7 @@ paths:
   /api/export:
     get:
       tags: [Export]
-      summary: Export All Data
+      summary: Export a limited Markdown snapshot
       operationId: exportData
       responses:
         '200':

@@ -1,12 +1,12 @@
 <!-- studiomeyer-mcp-stack-banner:start -->
-> **Part of the [StudioMeyer MCP Stack](https://studiomeyer.io)** — Built in Mallorca 🌴 · ⭐ if you use it
+> **Part of the [StudioMeyer MCP Stack](https://studiomeyer.io)** · Built in Mallorca 🌴 · ⭐ if you use it
 <!-- studiomeyer-mcp-stack-banner:end -->
 
 # StudioMeyer Memory
 
 [![smithery badge](https://smithery.ai/badge/cod-gb2l/StudioMeyer-Memory)](https://smithery.ai/servers/cod-gb2l/StudioMeyer-Memory)
 
-> Persistent memory for AI agents. The hosted MCP endpoint lists {{hosted_tool_count}} tools by default, including interactive knowledge graph visualization.
+> Save a project decision in one AI client and find it in another. StudioMeyer Memory keeps facts, earlier versions and their connections in a shared knowledge graph.
 
 [![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io/servers/io.studiomeyer/memory)
 [![Glama](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory/badges/score.svg)](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory)
@@ -17,34 +17,34 @@ Use **StudioMeyer Memory** when several devices or agents need the same account 
 
 For a single machine, [**local-memory-mcp**](https://github.com/studiomeyer-io/local-memory-mcp) runs over stdio and stores records in SQLite. Its MIT-licensed source is available there. You can use its 25 tools without an account or API key. The two products have separate stores. The local JSON export works with the local `memory_import` tool. The hosted importer reads the [chat exports listed below](#import).
 
-## What is this?
+## Connect over MCP
 
-StudioMeyer Memory gives AI agents persistent memory across sessions. Instead of starting fresh every conversation, your agents learn, remember, and improve over time.
+Use Streamable HTTP with an API key or sign in with OAuth 2.1. Start with `{{endpoint}}`. For a smaller set of tools, choose an endpoint below. Your account permissions and client determine which tools you can use. Run `tools/list` on your connection to see the actual list.
 
-The hosted `/mcp` endpoint defaults to the `admin` tool profile. Smaller tool selections are available at `/mcp?profile=agent` (16 tools) and `/mcp?profile=team` (22 tools). The four tools at `/mcp-directory` are `recall_memory`, `save_memory`, `find_entities` and `get_entity`.
+{{profile_table}}
 
-## Connect in 10 Seconds
+Use `kern` to search, save and correct facts. Choose `pflege` to review history, merge entities or replay a session. Clients with MCP Apps can display a graph and timeline. The directory connection exposes three read tools and one explicit save action ({{directory_tools}}).
 
 ### Claude Desktop / Cowork
-Settings → Connectors → Add URL:
+In Settings, open Connectors and add this URL.
 ```
-https://memory.studiomeyer.io/mcp
+{{endpoint}}
 ```
 
 ### Claude Code
 ```bash
-claude mcp add --transport http memory https://memory.studiomeyer.io/mcp
+claude mcp add --transport http memory {{endpoint}}
 ```
 
 ### Cursor / VS Code / Windsurf / Zed
 ```bash
-npx mcp-remote https://memory.studiomeyer.io/mcp
+npx mcp-remote {{endpoint}}
 ```
 
 
 ## REST API
 
-For custom agents, scripts, and integrations:
+To connect a script or custom agent, sign up, verify your email and use the API key as a Bearer token.
 
 ```bash
 # 1. Sign up
@@ -77,7 +77,7 @@ curl -X POST https://memory.studiomeyer.io/api/search \
 | `POST` | `/api/entity` | Create/update entity |
 | `POST` | `/api/import` | Import from ChatGPT/Claude/Gemini/Copilot/Perplexity |
 | `POST` | `/api/backfill` | Generate embeddings |
-| `GET` | `/api/export` | Export all data (Markdown) |
+| `GET` | `/api/export` | Download a limited Markdown snapshot |
 | `POST` | `/api/checkout` | Upgrade plan (Stripe) |
 
 The running server publishes its [supported REST data API](https://memory.studiomeyer.io/openapi.json). The [repository reference](openapi.yaml) also describes signup, verification, import and checkout.
@@ -91,38 +91,38 @@ Generate a typed client from the [hosted REST OpenAPI specification](https://mem
 ### Core Memory
 - Hybrid search combines semantic vectors (`text-embedding-3-large`, 1,024 dimensions), trigram and full-text matches, graph traversal, time and contradiction signals. When a question names an entity, a topic phase ranks its facts and those of its neighbours by the remaining search terms.
 - Duplicate detection skips identical learning text within the same project and category. Similar entries can be flagged for review.
-- **10 learning categories** — pattern, mistake, insight, research, architecture, and more
-- **Decision logging** — track choices with reasoning for traceability
+- **10 learning categories** · pattern, mistake, insight, research, architecture, and more
+- **Decision logging** · track choices with reasoning for traceability
 
 ### Knowledge Graph (All Plans)
-- **Entities** — people, tools, projects, concepts
-- **Observations** — facts attached to entities with temporal validity
-- **Relations** — typed, directional connections between entities
-- **Graph traversal** — 2-hop BFS search through connections
-- **Temporal queries** — "What was true on March 15th?"
+- **Entities** · people, tools, projects, concepts
+- **Observations** · facts attached to entities with temporal validity
+- **Relations** · typed, directional connections between entities
+- **Graph traversal** · 2-hop BFS search through connections
+- **Temporal queries** · "What was true on March 15th?"
 
 ### Intelligence
-- **Contradiction Detection** — automatically flags conflicting facts
-- **Trust Weighting** — verified memories win near-ties over unverified agent claims (memory-poisoning defense, July 2026)
-- **Multi-tenant-safe vector search** — `hnsw.iterative_scan` keeps tenant/project filters from silently swallowing results; an embedding-dimension guard makes config drift loud instead of silently degrading search
-- **FadeMem Adaptive Decay** — important memories fade 6x slower
-- **Confidence Scoring** — 0-1 scores with temporal decay
-- **Bi-temporal Model** — event time + ingestion time
+- **Contradiction Detection** · automatically flags conflicting facts
+- **Trust Weighting** · verified memories win near-ties over unverified agent claims (memory-poisoning defense, July 2026)
+- **Multi-tenant-safe vector search** · `hnsw.iterative_scan` keeps tenant/project filters from silently swallowing results; an embedding-dimension guard makes config drift loud instead of silently degrading search
+- **FadeMem Adaptive Decay** · important memories fade 6x slower
+- **Confidence Scoring** · 0-1 scores with temporal decay
+- **Bi-temporal Model** · event time + ingestion time
 - The dream cycle can consolidate memories. Merging learnings during this cycle requires explicit opt-in. The maintenance tools can also backfill missing embeddings.
 
 ### Multi-Agent
-- **Agent namespaces** — scope memories to specific agents
-- **Cross-agent search** — search across all agents by default
-- **Shared Knowledge Graph** — one graph, multiple agents
+- **Agent namespaces** · scope memories to specific agents
+- **Cross-agent search** · search across all agents by default
+- **Shared Knowledge Graph** · one graph, multiple agents
 
 ### Import
-- **5 platforms** — ChatGPT, Claude, Gemini, GitHub Copilot, Perplexity
-- **LLM extraction** — entities, learnings, decisions, relations
-- **Preview mode** — analyze before importing
+- **5 platforms** · ChatGPT, Claude, Gemini, GitHub Copilot, Perplexity
+- **LLM extraction** · entities, learnings, decisions, relations
+- **Preview mode** · analyze before importing
 
-## Benchmark — LongMemEval
+## Benchmark · LongMemEval
 
-**86% on LongMemEval 50q stratified, GPT-4o judged** (Run S957b, 1 May 2026, Anthropic Sonnet 4.6 as answer generator).
+**86% on LongMemEval 50q stratified, GPT-4o judged** (1 May 2026, Anthropic Sonnet 4.6 as answer generator).
 
 Per-category breakdown:
 
@@ -144,9 +144,9 @@ Question sets, models and retrieval budgets differ across these runs. Mem0 evalu
 |--------|-----------|----------|--------|
 | StudioMeyer Memory | 86% | 92% | this README |
 | Mem0 (managed platform, top 200) | 94.4% | 97.0% | [Mem0 results and methodology](https://mem0.ai/blog/the-token-efficient-memory-algorithm-now-has-temporal-reasoning) |
-| Mastra Observational Memory | 94.87% (gpt-5-mini) | — | mastra.ai/blog/observational-memory |
+| Mastra Observational Memory | 94.87% (gpt-5-mini) | Not reported | mastra.ai/blog/observational-memory |
 | Hindsight | 91.4% | 79.7% | published |
-| Zep | 63.8% | — | arXiv 2501.13956 |
+| Zep | 63.8% | Not reported | arXiv 2501.13956 |
 
 **BEAM is a separate benchmark.** At 10 million tokens, Mem0 reports 48.6% overall and 16.3% on temporal reasoning in its [BEAM evaluation](https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/docs/core-concepts/memory-evaluation.mdx#beam). Those results use a different task set from LongMemEval.
 
@@ -155,16 +155,22 @@ StudioMeyer Memory includes the knowledge graph on the Free plan and stores reco
 ## Pricing
 
 <!-- product-pricing:start -->
-{{pricing_table}}
+[Monthly prices for new subscriptions](https://studiomeyer.io/en/services/memory#pricing) · {{monthly_prices}}.
+
+{{existing_accounts}}
 <!-- product-pricing:end -->
 
-Every plan includes the knowledge graph and lists the {{hosted_tool_count}} tools in the default hosted profile. Plan limits apply when the tools run.
+### Service limits
+
+The current service limits for Free, Pro and Team are listed below. Custom limits follow your contract. Check `GET /api/account` for the limits and usage on your account.
+
+{{limit_table}}
 
 All clients on an account share the default MCP limit of {{burst_limit}} requests per minute. Authenticated requests for connection setup and tool discovery also count toward the daily limit. The service records daily usage asynchronously.
 
-Free search runs without a generative language model. Pro and Team can rerank results during search and run a follow-up query. On any plan, you can call `nex_rerank` separately when a provider is configured. Saving a fact, importing data and ending a session may also invoke a model.
+Free search runs without a generative language model. Pro and Team can rerank results during search and run a follow-up query. If your profile lists `nex_rerank`, you can call it separately with a configured provider. Saving a fact, importing data and ending a session may also invoke a model.
 
-All plans support API keys, agent attribution and imports. Imported records count toward storage limits. Free and Pro can store up to ten times their active fact allowance across current facts, older versions and proposals. Archived learnings fall outside the active count. Lifetime licenses have separate terms.
+All plans support API keys, agent attribution and imports. Imported records count toward storage limits. Free and Pro can store up to ten times their active fact allowance across current facts, older versions and proposals. Archived learnings fall outside the active count.
 
 ## Reading and exporting a project
 
@@ -214,7 +220,7 @@ Both calls must reach the same server process. A client that supports MCP forms
 can connect to `/mcp-confirm`, where the form takes precedence. Marking a
 learning as human-verified (`verified: true`) requires the form.
 
-In the full hosted profile, use `nex_entity_replace` to correct a fact when you
+Use `nex_entity_replace` to correct a fact when you
 know its entity and leading keyword. For example, select `Rollout, Thursday`
 on Project Atlas with `keyword: "Rollout"` and propose
 `replacementContent: "Rollout, Friday"`. The whole field before the first
@@ -228,12 +234,7 @@ limit can still preview a change. Saving a further version requires available ca
 
 ## Product facts and release checks
 
-[product-manifest.json](product-manifest.json) is generated from the same source
-that supplies plan limits and the {{hosted_tool_count}} tools of the full hosted profile.
-Standalone and hosted installations share this registry. A stdio client that
-does not support MCP Apps lists one fewer tool. For the negotiated count on
-your connection, open the Quick Start in `nex_guide`. The Postman collection
-covers REST operations.
+[product-manifest.json](product-manifest.json) lists prices, service limits and the tool names for each profile, with and without MCP Apps. The Postman collection covers REST operations.
 
 Run `node scripts/sync-product-facts.mjs --check` before publishing documentation.
 On a new server release, export its manifest, run the script without `--check`,
@@ -242,14 +243,12 @@ MCP request burst limit (default {{burst_limit}} requests per minute per tenant)
 
 ## Security
 
-- **Magic Link Authentication** — email verification on every sign-in. No passwords stored. You receive a single-use link that expires in 10 minutes. Nobody can access your data without proving email ownership.
-- **OAuth 2.1** with PKCE S256 — latest authentication standard
-- **Own Postgres in the EU** ({{hosting_provider}} {{hosting_city}}, {{hosting_country}}) — GDPR-ready, no third-party database provider
-- **Tenant-scoped access**: application queries bind data to the authenticated tenant; database RLS is not currently the enforcement layer.
-- **Secret Scanner** — prevents accidental storage of API keys/passwords
-- **Data Export** — `GET /api/export` anytime
-- **Transport encryption**: HTTPS for the hosted endpoint.
-- **AI processing**: embeddings and optional model features send relevant content to configured providers. EU database storage does not imply EU-only model processing. Secret scanning is not general PII anonymization.
+- Sign in with an email link or authorize a compatible MCP client via OAuth 2.1 with PKCE. The available Memory scopes are {{scopes}}.
+- The hosted service uses HTTPS and stores data in PostgreSQL at {{hosting_provider}} in {{hosting_city}}, {{hosting_country}}.
+- The application filters requests by account. PostgreSQL row-level security also applies to hosted Memory content tables.
+- Embeddings and optional AI features may send relevant content to configured model providers outside the EU.
+- Secret scanning checks for supported patterns. It cannot remove all personal information.
+- Use `GET /api/export` for a limited Markdown snapshot. The [Memory portal](https://studiomeyer.io/en/portal/memory) provides account data in JSON.
 
 ## Examples
 
@@ -263,7 +262,7 @@ See the [examples/](examples/) folder:
 
 ## Resources
 
-- **Documentation:** Built-in — call `nex_guide("quickstart")` via MCP
+- For built-in help, call `nex_guide` with `{"topic":"quickstart"}` if your profile lists it.
 - **Postman Collection:** [Download](postman/StudioMeyer-Memory-API.postman_collection.json)
 - [Hosted REST OpenAPI specification](https://memory.studiomeyer.io/openapi.json)
 - **MCP Registry:** [io.studiomeyer/memory](https://registry.modelcontextprotocol.io/servers/io.studiomeyer/memory)
@@ -274,7 +273,7 @@ See the [examples/](examples/) folder:
 
 ## License
 
-MIT — see [LICENSE](LICENSE). The memory server is a hosted service — this repository contains documentation and examples.
+The [MIT license](LICENSE) covers the documentation and examples in this repository. StudioMeyer operates the hosted service.
 
 ## Links
 
