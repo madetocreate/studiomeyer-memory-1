@@ -1,3 +1,10 @@
+# 3.74.6 (2026-12-22)
+
+- The [StudioMeyer portal](https://studiomeyer.io/en/portal/memory) shows confirmed Memory usage and app connections. Paid owners can run supported imports, manage their OpenRouter and Jina keys and replay sessions. Team owners can view recent changes.
+- For automation, account owners can create, edit and revoke scoped keys. People invited to Team sign in with their own email address. Team owners can manage agent keys without using a seat.
+- A verified direct subscription opens Stripe for invoices and payment methods. The portal checks for an active direct subscription before it opens a second checkout.
+- `nex_recall_timeline` accepts more date formats. Times without a time zone are interpreted as UTC. An explicit date range takes precedence over a rolling day count.
+
 # 3.74.5 (2026-12-22)
 
 - Check provider budget status, supported keys and access limits with `GET /api/account`. Tool profiles change the list of tools your app sees. Your account permissions still apply.
