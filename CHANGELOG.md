@@ -1,3 +1,17 @@
+# 3.76.0 (2026-12-23)
+
+- The change log for Team accounts records which API key or app connection wrote a change. Changes from before this release carry no key.
+- The service can list, open and correct the entries of an account, and it can end a directly bought plan at the end of the paid period. The [portal](https://studiomeyer.io/en/portal/memory) does not show these functions yet.
+- `robots.txt` keeps crawlers off the MCP endpoints.
+
+# 3.75.0 (2026-12-23)
+
+- On Pro and Team, a question that needs more than one piece of evidence can get a second search. When the completeness check names a gap, Memory searches for it and keeps the leading hits of both rounds. Set `agentic: false` to switch the follow-up search off.
+- Counting questions, questions about a current or an earlier state and comparisons of two values can start this check, in English and German.
+- When you ask what you said or did yourself, replies of the assistant among imported turns count less.
+- With `asOf`, a relative time such as "10 days ago" counts from that day.
+- An import that was cut off during AI extraction keeps its complete items and reports the cut in `warnings`.
+
 # 3.74.7 (2026-12-23)
 
 - Show matching turns from different imported conversations in `nex_search`. The session list points to original turns via `episodeContext`.

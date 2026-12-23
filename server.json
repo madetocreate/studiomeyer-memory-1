@@ -3,7 +3,7 @@
   "name": "io.studiomeyer/memory",
   "title": "StudioMeyer Memory",
   "description": "Shared AI memory with knowledge graphs, semantic search and tools by profile. Free plan available.",
-  "version": "3.74.7",
+  "version": "3.76.0",
   "repository": {
     "url": "https://github.com/studiomeyer-io/studiomeyer-memory",
     "source": "github"
