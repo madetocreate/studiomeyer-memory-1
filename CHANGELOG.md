@@ -1,3 +1,8 @@
+# 3.74.7 (2026-12-23)
+
+- Show matching turns from different imported conversations in `nex_search`. The session list points to original turns via `episodeContext`.
+- Mark expired entity facts with `[SUPERSEDED]` when they appear in formatted search results.
+
 # 3.74.6 (2026-12-22)
 
 - The [StudioMeyer portal](https://studiomeyer.io/en/portal/memory) shows confirmed Memory usage and app connections. Paid owners can run supported imports, manage their OpenRouter and Jina keys and replay sessions. Team owners can view recent changes.

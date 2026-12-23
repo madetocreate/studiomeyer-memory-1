@@ -9,6 +9,17 @@
 [![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io/servers/io.studiomeyer/memory)
 [![Glama](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory/badges/score.svg)](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory)
 
+## Screenshots
+
+![StudioMeyer Memory overview](assets/screenshots/memory-product-overview.png)
+*Product overview*
+
+![Knowledge Graph demo](assets/screenshots/memory-knowledge-graph-demo.png)
+*Knowledge Graph demo*
+
+![MCP quick connect](assets/screenshots/memory-mcp-quick-connect.png)
+*Connect via MCP in seconds*
+
 ## Which variant?
 
 Use **StudioMeyer Memory** when several devices or agents need the same account and knowledge graph. This repository contains the hosted connector's documentation and examples. Connect an MCP client using the instructions below.
@@ -185,6 +196,8 @@ Memory can return a complete table as a read-only export with a SHA-256 checksum
 Call `nex_guide` with `{"topic":"writing"}` for dated facts, evidence and directed relationships. Use `{"topic":"transfer"}` for a selected conversation export or pasted memory list. It explains how to preview separate batches and account for partial writes.
 
 ## Checking results
+
+In Memory 3.74.7, `nex_search` can return relevant turns from several imported conversations. The `sessions` field includes the date and a turn number for each listed session. Pass `sessionId` and `turn` inside `episodeContext` to read the original.
 
 Use `secondQuery` with `nex_search` to compare a second phrasing. Both result lists keep their own evidence. If the first hit lacks a requested version, identifier or date, `missing_exact_evidence` tells you to check the source. Use `secondPass: false` to skip additional lookups. A saved search route requires explicit agreement.
 
