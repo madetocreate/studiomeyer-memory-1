@@ -9,6 +9,17 @@
 [![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io/servers/io.studiomeyer/memory)
 [![Glama](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory/badges/score.svg)](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory)
 
+## Screenshots
+
+![StudioMeyer Memory overview](assets/screenshots/memory-product-overview.png)
+*Product overview*
+
+![Knowledge Graph demo](assets/screenshots/memory-knowledge-graph-demo.png)
+*Knowledge Graph demo*
+
+![MCP quick connect](assets/screenshots/memory-mcp-quick-connect.png)
+*Connect via MCP in seconds*
+
 ## Which variant?
 
 Use **StudioMeyer Memory** when several devices or agents need the same account and knowledge graph. This repository contains the hosted connector's documentation and examples. Connect an MCP client using the instructions below.
