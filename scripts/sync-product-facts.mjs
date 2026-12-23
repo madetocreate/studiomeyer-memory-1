@@ -38,7 +38,7 @@ const limits = [
   }),
 ].join('\n');
 const routes = {
-  kern: '/mcp?profile=kern',
+  kern: '/mcp-base',
   pflege: '/mcp?profile=pflege',
   admin: new URL(connection.endpoint).pathname,
   directory: '/mcp-directory',
