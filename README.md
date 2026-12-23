@@ -206,6 +206,8 @@ Call `nex_guide` with `{"topic":"writing"}` for dated facts, evidence and direct
 
 ## Checking results
 
+In Memory 3.74.7, `nex_search` can return relevant turns from several imported conversations. The `sessions` field includes the date and a turn number for each listed session. Pass `sessionId` and `turn` inside `episodeContext` to read the original.
+
 Use `secondQuery` with `nex_search` to compare a second phrasing. Both result lists keep their own evidence. If the first hit lacks a requested version, identifier or date, `missing_exact_evidence` tells you to check the source. Use `secondPass: false` to skip additional lookups. A saved search route requires explicit agreement.
 
 When you ask for a recommendation, `nex_search` can return prior failures and contrary evidence separately. Set `countercheck: true` to request it explicitly or `false` to skip it. The original results keep their ranking.
